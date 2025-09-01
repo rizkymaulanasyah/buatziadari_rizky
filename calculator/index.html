@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Calculator</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+        overflow: hidden;
+      }
+      .calculator {
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        width: 320px;
+        text-align: center;
+        position: relative;
+        z-index: 10;
+      }
+      .display {
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 20px;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      .result {
+        background: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #e91e63;
+        min-height: 40px;
+        margin-bottom: 15px;
+        white-space: pre-wrap;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        background: #a18cd1;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #6c63ff;
+      }
+      .clear {
+        grid-column: span 4;
+        background: #e91e63;
+      }
+      .heart {
+        position: absolute;
+        color: #e91e63;
+        font-size: 24px;
+        top: -20px;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <h2>Love Calculator</h2>
+      <div class="display" id="display">0</div>
+      <div class="result" id="result"></div>
+      <div class="buttons">
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')">+</button>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('-')">-</button>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('*')">*</button>
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="append('/')">/</button>
+        <button class="clear" onclick="clearCalc()">Clear</button>
+      </div>
+    </div>
+
+    <script>
+      let input = "";
+
+      function append(value) {
+        input += value;
+        document.getElementById("display").textContent = input;
+      }
+
+      function calculate() {
+        try {
+          const result = eval(input);
+          if (result === 3) {
+            typeWriter("ILOVE YOU GRACE AUZIA KENCANA SIMANUNGKALIT");
+            createHearts();
+          } else {
+            document.getElementById("result").textContent = result;
+          }
+        } catch {
+          document.getElementById("result").textContent = "Error";
+        }
+      }
+
+      function clearCalc() {
+        input = "";
+        document.getElementById("display").textContent = "0";
+        document.getElementById("result").textContent = "";
+      }
+
+      function createHearts() {
+        for (let i = 0; i < 15; i++) {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.textContent = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 5000);
+        }
+      }
+
+      function typeWriter(text) {
+        const resultDiv = document.getElementById("result");
+        resultDiv.textContent = "";
+        let i = 0;
+        const speed = 100; // kecepatan mengetik (ms)
+        function typing() {
+          if (i < text.length) {
+            resultDiv.textContent += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }
+    </script>
+  </body>
+</html>
